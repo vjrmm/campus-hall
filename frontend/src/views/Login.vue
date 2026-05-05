@@ -7,6 +7,7 @@ const username = ref('');
 const password = ref('');
 const router = useRouter(); // 路由调度
 
+// 📂 所属文件/模块: frontend/src/views/Login.vue -> script 块
 const handleLogin = async () => {
   try {
     const response = await axios.post('http://localhost:3000/api/login', {
@@ -14,16 +15,25 @@ const handleLogin = async () => {
       password: password.value
     });
 
-    // 判断后端返回的是成功还是失败
     if (response.data.success) {
-      alert(response.data.message); // 登录成功
+      alert(response.data.message); 
 
-      // 后端的userData 存进浏览器的缓存里
+      // 将后端返回的userData 存进浏览器的缓存里
       sessionStorage.setItem('currentUser', JSON.stringify(response.data.userData));
-      router.push('/venues');       // 把页面切换
+      
+      // ✨ 修改点：判断身份并进行不同的路由跳转
+      // 🎓 基础知识：=== 是严格相等，推荐日常使用，避免类型隐式转换带来的坑
+      const userType = response.data.userData.user_type;
+      const userName = response.data.userData.user_name;
+      
+      if (userType === 2 || userName === 'admin') {
+        router.push('/admin');  // 管理员直接进后台
+      } else {
+        router.push('/venues'); // 普通用户进大厅
+      }
 
     } else {
-      alert(response.data.message); // 密码错误
+      alert(response.data.message); 
     }
   } catch (error) {
     alert('后端失联啦！请检查 server 文件夹下有没有运行 node index.js');

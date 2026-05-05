@@ -28,17 +28,18 @@ const getUserName = () => {
 </script>
 
 <template>
-  <nav v-if="route.path !== '/'" class="main-nav">
- <div class="nav-left">
-      <span class="logo">🏫 校园多功能厅预约系统</span>
-      
-      <router-link to="/venues" class="nav-link">场馆大厅</router-link>
-      
-      <router-link v-if="!isAdmin()" to="/feedback" class="nav-link">意见反馈</router-link>
-      <router-link v-if="!isAdmin()" to="/my-reservations" class="nav-link">个人中心</router-link>
-      
-      <router-link v-if="isAdmin()" to="/admin" class="nav-link admin-link">⚙️ 审批后台</router-link>
-    </div>
+<!-- 📂 所属文件/模块: frontend/src/App.vue -> template 块 -->
+<nav v-if="route.path !== '/'" class="main-nav">
+  <div class="nav-left">
+    <span class="logo">🏫 校园多功能厅预约系统</span>
+    
+    <!-- ✨ 修改点：增加 v-if="!isAdmin()"，管理员将不再看到场馆大厅 -->
+    <router-link v-if="!isAdmin()" to="/venues" class="nav-link">场馆大厅</router-link>
+    <router-link v-if="!isAdmin()" to="/feedback" class="nav-link">意见反馈</router-link>
+    <router-link v-if="!isAdmin()" to="/my-reservations" class="nav-link">个人中心</router-link>
+    
+    <router-link v-if="isAdmin()" to="/admin" class="nav-link admin-link">⚙️ 审批后台</router-link>
+  </div>
 
   <div class="nav-right">
     <span class="welcome-text">欢迎，{{ getUserName() }}</span>
